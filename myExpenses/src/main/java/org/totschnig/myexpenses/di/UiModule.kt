@@ -35,28 +35,8 @@ open class UiModule {
         licenceHandler: LicenceHandler,
         tracker: Tracker,
         configurator: Configurator
-    ): AdHandlerFactory =
-        try {
-            Class.forName("org.totschnig.myexpenses.util.ads.PlatformAdHandlerFactory")
-                .getConstructor(
-                    Context::class.java,
-                    PrefHandler::class.java,
-                    String::class.java,
-                    LicenceHandler::class.java,
-                    Tracker::class.java,
-                    Configurator::class.java
-                )
-                .newInstance(
-                    application,
-                    prefHandler,
-                    userCountry,
-                    licenceHandler,
-                    tracker,
-                    configurator
-                ) as AdHandlerFactory
-        } catch (_: Exception) {
-            object : AdHandlerFactory {}
-        }
+    ): AdHandlerFactory = object : AdHandlerFactory {}
+
 
     @Provides
     @Singleton
