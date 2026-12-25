@@ -69,8 +69,8 @@ android {
             if (project.hasProperty("RELEASE_STORE_FILE")) {
                 signingConfig signingConfigs.release
             }
-            manifestPlaceholders["appName"] = "@string/app_name"
-            applicationIdSuffix ""
+            manifestPlaceholders["appName"] = "My Expenses Fork"
+            applicationIdSuffix ".fork"
             //ndk.debugSymbolLevel = 'FULL'
         }
 
