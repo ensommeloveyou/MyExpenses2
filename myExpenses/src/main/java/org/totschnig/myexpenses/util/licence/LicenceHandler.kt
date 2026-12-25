@@ -125,10 +125,13 @@ open class LicenceHandler(
         hasAccessTo(feature) || usagesLeft(feature)
 
     fun hasAccessTo(feature: ContribFeature) =
-        isEnabledFor(feature.licenceStatus) || addOnFeatures.contains(feature)
+        feature in UNLOCKED_FEATURES ||
+            isEnabledFor(feature.licenceStatus) ||
+            addOnFeatures.contains(feature)
 
     open fun isEnabledFor(licenceStatus: LicenceStatus) =
-        (this.licenceStatus?.compareTo(licenceStatus) ?: -1) >= 0
+        licenceStatus == LicenceStatus.CONTRIB ||
+            (this.licenceStatus?.compareTo(licenceStatus) ?: -1) >= 0
 
     val isUpgradeable: Boolean
         get() = licenceStatus?.isUpgradeable != false
@@ -568,6 +571,20 @@ open class LicenceHandler(
         private const val LICENSE_VALID_UNTIL_KEY = "licence_valid_until"
         const val TAG = "LicenceHandler"
         const val TRIAL_DURATION_DAYS = 60L
+        private val UNLOCKED_FEATURES = setOf(
+            ContribFeature.ACCOUNTS_UNLIMITED,
+            ContribFeature.PLANS_UNLIMITED,
+            ContribFeature.SPLIT_TRANSACTION,
+            ContribFeature.DISTRIBUTION,
+            ContribFeature.PRINT,
+            ContribFeature.AD_FREE,
+            ContribFeature.CSV_IMPORT,
+            ContribFeature.SPLIT_TEMPLATE,
+            ContribFeature.HISTORY,
+            ContribFeature.BUDGET,
+            ContribFeature.CATEGORY_TREE
+        )
+
         fun log(): Timber.Tree = Timber.tag(TAG)
     }
 }
